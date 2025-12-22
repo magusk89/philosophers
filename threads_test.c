@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/22 09:17:23 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/22 09:18:01 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -354,14 +354,14 @@ int	eating_act(t_timeval *death_clock, t_timeval *print_timer, t_philo *philos)
 	// pthread_mutex_lock(philos->left_handle);
 	// *philos->left_fork = 0;
 	// pthread_mutex_unlock(philos->left_handle);
-	// gettimeofday(time, 0);
-	// printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+	// gettimeofday(print_timer, 0);
+	// printf(RELEASE_FORK, print_timer->tv_usec / 1000, philos->title);
 	releasing_right_fork(print_timer, philos);
 	// pthread_mutex_lock(philos->right_handle);
 	// *philos->right_fork = 0;
 	// pthread_mutex_unlock(philos->right_handle);
-	// gettimeofday(time, 0);
-	// printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+	// gettimeofday(print_timer, 0);
+	// printf(RELEASE_FORK, print_timer->tv_usec / 1000, philos->title);
 	gluttony(philos);
 	// if (philos->must_eat)
 	// 	philos->has_eaten += 1;
