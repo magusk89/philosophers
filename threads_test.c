@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/22 09:12:17 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/22 09:17:23 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -323,8 +323,8 @@ int	eating_act(t_timeval *death_clock, t_timeval *print_timer, t_philo *philos)
 		// if (took_left_fork == 1)
 		// {
 		// 	took_left_fork = 2;
-		// 	gettimeofday(time, 0);
-		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+		// 	gettimeofday(print_timer, 0);
+		// 	printf(TAKEN_FORK, print_timer->tv_usec / 1000, philos->title);
 		// }
 		if (check_deaths(death_clock, print_timer, philos))
 			return (0);
@@ -339,12 +339,12 @@ int	eating_act(t_timeval *death_clock, t_timeval *print_timer, t_philo *philos)
 		// if (took_right_fork == 1)
 		// {
 		// 	took_right_fork = 2;
-		// 	gettimeofday(time, 0);
-		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+		// 	gettimeofday(print_timer, 0);
+		// 	printf(TAKEN_FORK, print_timer->tv_usec / 1000, philos->title);
 		// }
 	}
-	philos->death_clock = 0;
 	philos->famine = 0;
+	gettimeofday(death_clock, 0);
 	gettimeofday(print_timer, 0);
 	printf(EAT_MSG, print_timer->tv_usec / 1000, philos->title);
 	usleep(philos->to_eat * 1000);
