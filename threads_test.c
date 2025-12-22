@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/22 00:31:00 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/22 07:52:08 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,14 +80,30 @@ void	alligning_handles(t_mutex *handles, int n_philos)
 	i = 0;
 	while (i < n_philos)
 	{
-		pthread_mutex_init(&handles[i], 0);
+		handles[i].__data.__count = 0;
+		handles[i].__data.__elision = 0;
+		handles[i].__data.__kind = 0;
+		handles[i].__data.__list.__prev = 0;
+		handles[i].__data.__list.__next = 0;
+		handles[i].__data.__lock = 0;
+		handles[i].__data.__nusers = 0;
+		handles[i].__data.__owner = 0;
+		handles[i].__data.__spins = 0;
 		i++;
 	}
 }
 
 void	calling_grim_reaper(t_mutex *grim_reaper)
 {
-	pthread_mutex_init(grim_reaper, 0);
+	grim_reaper->__data.__count = 0;
+	grim_reaper->__data.__elision = 0;
+	grim_reaper->__data.__kind = 0;
+	grim_reaper->__data.__list.__prev = 0;
+	grim_reaper->__data.__list.__next = 0;
+	grim_reaper->__data.__lock = 0;
+	grim_reaper->__data.__nusers = 0;
+	grim_reaper->__data.__owner = 0;
+	grim_reaper->__data.__spins = 0;
 }
 
 int	draw_curtains(int full, t_mutex *handles, t_mutex *grim_reaper, int n_philos)
@@ -294,8 +310,8 @@ int	eating_act(t_timeval *time, t_philo *philos)
 		// 	gettimeofday(time, 0);
 		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
 		// }
-		if (check_deaths(time, philos))
-			return (0);
+		// if (check_deaths(time, philos))
+		// 	return (0);
 		picking_right_fork(&took_right_fork, time, philos);
 		// pthread_mutex_lock(philos->right_handle);
 		// if (!*philos->right_fork)
@@ -316,8 +332,8 @@ int	eating_act(t_timeval *time, t_philo *philos)
 	philos->hunger_timer = time->tv_usec / 1000;
 	printf(EAT_MSG, time->tv_usec / 1000, philos->title);
 	usleep(philos->to_eat * 1000);
-	if (check_deaths(time, philos))
-		return (0);
+	// if (check_deaths(time, philos))
+	// 	return (0);
 	releasing_left_fork(time, philos);
 	// pthread_mutex_lock(philos->left_handle);
 	// *philos->left_fork = 0;
@@ -342,24 +358,24 @@ int	eating_act(t_timeval *time, t_philo *philos)
 
 int	sleeping_act(t_timeval *time, t_philo *philos)
 {
-	if (check_deaths(time, philos))
-		return (0);
+	// if (check_deaths(time, philos))
+	// 	return (0);
 	gettimeofday(time, 0);
 	printf(SLEEP_MSG, time->tv_usec / 1000, philos->title);
 	usleep(philos->to_sleep * 1000);
-	if (check_deaths(time, philos))
-		return (0);
+	// if (check_deaths(time, philos))
+	// 	return (0);
 	return (1);
 }
 
 int	thinking_act(t_timeval *time, t_philo *philos)
 {
-	if (check_deaths(time, philos))
-		return (0);
+	// if (check_deaths(time, philos))
+	// 	return (0);
 	gettimeofday(time, 0);
 	printf(THINK_MSG, time->tv_usec / 1000, philos->title);
-	if (check_deaths(time, philos))
-		return (0);
+	// if (check_deaths(time, philos))
+	// 	return (0);
 	return (1);
 }
 
