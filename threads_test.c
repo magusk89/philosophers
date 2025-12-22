@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/22 07:52:08 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/22 07:56:04 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -310,8 +310,8 @@ int	eating_act(t_timeval *time, t_philo *philos)
 		// 	gettimeofday(time, 0);
 		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
 		// }
-		// if (check_deaths(time, philos))
-		// 	return (0);
+		if (check_deaths(time, philos))
+			return (0);
 		picking_right_fork(&took_right_fork, time, philos);
 		// pthread_mutex_lock(philos->right_handle);
 		// if (!*philos->right_fork)
@@ -332,8 +332,8 @@ int	eating_act(t_timeval *time, t_philo *philos)
 	philos->hunger_timer = time->tv_usec / 1000;
 	printf(EAT_MSG, time->tv_usec / 1000, philos->title);
 	usleep(philos->to_eat * 1000);
-	// if (check_deaths(time, philos))
-	// 	return (0);
+	if (check_deaths(time, philos))
+		return (0);
 	releasing_left_fork(time, philos);
 	// pthread_mutex_lock(philos->left_handle);
 	// *philos->left_fork = 0;
@@ -358,24 +358,24 @@ int	eating_act(t_timeval *time, t_philo *philos)
 
 int	sleeping_act(t_timeval *time, t_philo *philos)
 {
-	// if (check_deaths(time, philos))
-	// 	return (0);
+	if (check_deaths(time, philos))
+		return (0);
 	gettimeofday(time, 0);
 	printf(SLEEP_MSG, time->tv_usec / 1000, philos->title);
 	usleep(philos->to_sleep * 1000);
-	// if (check_deaths(time, philos))
-	// 	return (0);
+	if (check_deaths(time, philos))
+		return (0);
 	return (1);
 }
 
 int	thinking_act(t_timeval *time, t_philo *philos)
 {
-	// if (check_deaths(time, philos))
-	// 	return (0);
+	if (check_deaths(time, philos))
+		return (0);
 	gettimeofday(time, 0);
 	printf(THINK_MSG, time->tv_usec / 1000, philos->title);
-	// if (check_deaths(time, philos))
-	// 	return (0);
+	if (check_deaths(time, philos))
+		return (0);
 	return (1);
 }
 
