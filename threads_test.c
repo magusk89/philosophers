@@ -1,0 +1,445 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   threads_test.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
+/*   Updated: 2025/12/22 00:31:00 by alebarbo         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+# include <pthread.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <sys/time.h>
+# include <unistd.h>
+
+# ifndef N_OF_PHILOS
+#  define N_OF_PHILOS 999
+# endif
+
+# define ERR_ARGS "Invalid number of arguments\n"
+# define ERR_PHILOS "Number of philosophers must be greater than 1\n"
+# define ERR_DIE "Time to die must be greater than or equal to 0\n"
+# define ERR_EAT "Time to eat must be greater than or equal to 0\n"
+# define ERR_SLEEP "Time to sleep must be greater than or equal to 0\n"
+# define ERR_MUST "Number of times each philosopher must eat must be greater than or equal to 0\n"
+# define ERR_N_OF_PHILOS "Number of philosophers exceeded the standard stack allocation\nPlease recompile the program with the flag -D N_OF_PHILOS=(number of philosophers)\n"
+# define ERR_MALLOC "Allocation failed\n"
+
+# define TAKEN_FORK "%ld \x1b[1;33m%d has taken a fork\x1b[0m\n"
+# define RELEASE_FORK "%ld \x1b[33m%d has released a fork\x1b[0m\n"
+# define EAT_MSG "%ld \x1b[1;32m%d is eating\x1b[0m\n"
+# define SLEEP_MSG "%ld \x1b[1;34m%d is sleeping\x1b[0m\n"
+# define THINK_MSG "%ld \x1b[1;36m%d is thinking\x1b[0m\n"
+# define DEATH_MSG "%ld \x1b[1;31m%d died\x1b[0m\n"
+# define FULL_MSG "%ld \x1b[1;35mAll philosophers are full\x1b[0m\n"
+
+typedef struct timeval	t_timeval;
+typedef pthread_t		t_pthread;
+typedef pthread_mutex_t	t_mutex;
+typedef struct 			s_philo
+{
+	char				*left_fork;
+	char				*right_fork;
+	t_mutex				*left_handle;
+	t_mutex				*right_handle;
+	int					title;
+	int					n_philos;
+	int					to_die;
+	int					to_eat;
+	int					to_sleep;
+	int					must_eat;
+	int					has_eaten;
+	long int			old_timer;
+	long int			hunger_timer;
+	t_mutex				*grim_reaper;
+	char				*death;
+	int					*full;
+}						t_philo;
+
+void	putting_forks(char *forks, int n_philos)
+{
+	int		i;
+
+	i = 0;
+	while (i < n_philos)
+	{
+		forks[i] = 0;
+		i++;
+	}
+}
+
+void	alligning_handles(t_mutex *handles, int n_philos)
+{
+	int		i;
+
+	i = 0;
+	while (i < n_philos)
+	{
+		pthread_mutex_init(&handles[i], 0);
+		i++;
+	}
+}
+
+void	calling_grim_reaper(t_mutex *grim_reaper)
+{
+	pthread_mutex_init(grim_reaper, 0);
+}
+
+int	draw_curtains(int full, t_mutex *handles, t_mutex *grim_reaper, int n_philos)
+{
+	int			i;
+	t_timeval	time;
+
+	i = 0;
+	while (i < n_philos)
+	{
+		pthread_mutex_destroy(&handles[i]);
+		i++;
+	}
+	pthread_mutex_destroy(grim_reaper);
+	if (full == n_philos)
+	{
+		gettimeofday(&time, 0);
+		printf(FULL_MSG, time.tv_usec / 1000);
+	}
+	return (0);
+}
+
+void	preparing_table(char *forks, t_mutex *handles,
+	t_philo *philos, int n_philos)
+{
+	int		i;
+
+	i = 0;
+	while (i < n_philos)
+	{
+		if (i == 0)
+			philos[i].left_fork = &forks[n_philos - 1];
+		else
+			philos[i].left_fork = &forks[i - 1];
+		if (i == 0)
+			philos[i].left_handle = &handles[n_philos - 1];
+		else
+			philos[i].left_handle = &handles[i - 1];
+		philos[i].right_fork = &forks[i];
+		philos[i].right_handle = &handles[i];
+		philos[i].title = i + 1;
+		philos[i].n_philos = n_philos;
+		i++;
+	}
+}
+
+void	preparing_scene(int *full, t_philo *philos, char **argv)
+{
+	int		i;
+
+	i = 0;
+	while (i < atoi(argv[1]))
+	{
+		philos[i].to_die = atoi(argv[2]);
+		philos[i].to_eat = atoi(argv[3]);
+		philos[i].to_sleep = atoi(argv[4]);
+		if (argv[5])
+			philos[i].must_eat = atoi(argv[5]);
+		else
+			philos[i].must_eat = 0;
+		philos[i].has_eaten = 0;
+		philos[i].old_timer = 0;
+		philos[i].hunger_timer = 0;
+		philos[i].full = full;
+		i++;
+	}
+}
+
+void	preparing_reaper(char *death, t_mutex *grim_reaper, t_philo *philos, int n_philos)
+{
+	int		i;
+
+	i = 0;
+	while (i < n_philos)
+	{
+		philos[i].grim_reaper = grim_reaper;
+		philos[i].death = death;
+		i++;
+	}
+}
+
+int	check_pulse(t_philo *philos)
+{
+	int		check;
+
+	pthread_mutex_lock(philos->grim_reaper);
+	if (*philos->death || (philos->must_eat && *philos->full == philos->n_philos))
+		check = 1;
+	else
+		check = 0;
+	pthread_mutex_unlock(philos->grim_reaper);
+	return (check);
+}
+
+int	check_deaths(t_timeval *time, t_philo *philos)
+{
+	int		check;
+
+	philos->old_timer = philos->hunger_timer;
+	gettimeofday(time, 0);
+	philos->hunger_timer = time->tv_usec / 1000;
+	pthread_mutex_lock(philos->grim_reaper);
+	check = 0;
+	if (philos->hunger_timer - philos->old_timer >= philos->to_die)
+	{
+		*philos->death = 1;
+		check = 1;
+	}
+	else if (*philos->death || (philos->must_eat && *philos->full == philos->n_philos))
+		check = 2;
+	pthread_mutex_unlock(philos->grim_reaper);
+	if (check == 1)
+	{
+		gettimeofday(time, 0);
+		printf(DEATH_MSG, time->tv_usec / 1000, philos->title);
+	}
+	return (check);
+}
+
+void	picking_left_fork(char *tl_fork, t_timeval *time, t_philo *philos)
+{
+	pthread_mutex_lock(philos->left_handle);
+	if (!*philos->left_fork)
+	{
+		*philos->left_fork = 1;
+		*tl_fork = 1;
+	}
+	pthread_mutex_unlock(philos->left_handle);
+	if (*tl_fork == 1)
+	{
+		*tl_fork = 2;
+		gettimeofday(time, 0);
+		printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+	}
+}
+
+void	picking_right_fork(char *tr_fork, t_timeval *time, t_philo *philos)
+{
+	pthread_mutex_lock(philos->left_handle);
+	if (!*philos->left_fork)
+	{
+		*philos->left_fork = 1;
+		*tr_fork = 1;
+	}
+	pthread_mutex_unlock(philos->left_handle);
+	if (*tr_fork == 1)
+	{
+		*tr_fork = 2;
+		gettimeofday(time, 0);
+		printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+	}
+}
+
+void	releasing_left_fork(t_timeval *time, t_philo *philos)
+{
+	pthread_mutex_lock(philos->left_handle);
+	*philos->left_fork = 0;
+	pthread_mutex_unlock(philos->left_handle);
+	gettimeofday(time, 0);
+	printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+}
+
+void	releasing_right_fork(t_timeval *time, t_philo *philos)
+{
+	pthread_mutex_lock(philos->right_handle);
+	*philos->right_fork = 0;
+	pthread_mutex_unlock(philos->right_handle);
+	gettimeofday(time, 0);
+	printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+}
+
+void	gluttony(t_philo *philos)
+{
+	if (philos->must_eat)
+		philos->has_eaten += 1;
+	pthread_mutex_lock(philos->grim_reaper);
+	if (philos->must_eat && philos->has_eaten == philos->must_eat)
+		*philos->full += 1;
+	pthread_mutex_unlock(philos->grim_reaper);
+}
+
+int	eating_act(t_timeval *time, t_philo *philos)
+{
+	char	took_left_fork;
+	char	took_right_fork;
+
+	took_left_fork = 0;
+	took_right_fork = 0;
+	while (!took_left_fork || !took_right_fork)
+	{
+		if (check_deaths(time, philos))
+			return (0);
+		picking_left_fork(&took_left_fork, time, philos);
+		// pthread_mutex_lock(philos->left_handle);
+		// if (!*philos->left_fork)
+		// {
+		// 	*philos->left_fork = 1;
+		// 	took_left_fork = 1;
+		// }
+		// pthread_mutex_unlock(philos->left_handle);
+		// if (took_left_fork == 1)
+		// {
+		// 	took_left_fork = 2;
+		// 	gettimeofday(time, 0);
+		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+		// }
+		if (check_deaths(time, philos))
+			return (0);
+		picking_right_fork(&took_right_fork, time, philos);
+		// pthread_mutex_lock(philos->right_handle);
+		// if (!*philos->right_fork)
+		// {
+		// 	*philos->right_fork = 1;
+		// 	took_right_fork = 1;
+		// }
+		// pthread_mutex_unlock(philos->right_handle);
+		// if (took_right_fork == 1)
+		// {
+		// 	took_right_fork = 2;
+		// 	gettimeofday(time, 0);
+		// 	printf(TAKEN_FORK, time->tv_usec / 1000, philos->title);
+		// }
+	}
+	philos->old_timer = 0;
+	gettimeofday(time, 0);
+	philos->hunger_timer = time->tv_usec / 1000;
+	printf(EAT_MSG, time->tv_usec / 1000, philos->title);
+	usleep(philos->to_eat * 1000);
+	if (check_deaths(time, philos))
+		return (0);
+	releasing_left_fork(time, philos);
+	// pthread_mutex_lock(philos->left_handle);
+	// *philos->left_fork = 0;
+	// pthread_mutex_unlock(philos->left_handle);
+	// gettimeofday(time, 0);
+	// printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+	releasing_right_fork(time, philos);
+	// pthread_mutex_lock(philos->right_handle);
+	// *philos->right_fork = 0;
+	// pthread_mutex_unlock(philos->right_handle);
+	// gettimeofday(time, 0);
+	// printf(RELEASE_FORK, time->tv_usec / 1000, philos->title);
+	gluttony(philos);
+	// if (philos->must_eat)
+	// 	philos->has_eaten += 1;
+	// pthread_mutex_lock(philos->grim_reaper);
+	// if (philos->must_eat && philos->has_eaten == philos->must_eat)
+	// 	*philos->full += 1;
+	// pthread_mutex_unlock(philos->grim_reaper);
+	return (1);
+}
+
+int	sleeping_act(t_timeval *time, t_philo *philos)
+{
+	if (check_deaths(time, philos))
+		return (0);
+	gettimeofday(time, 0);
+	printf(SLEEP_MSG, time->tv_usec / 1000, philos->title);
+	usleep(philos->to_sleep * 1000);
+	if (check_deaths(time, philos))
+		return (0);
+	return (1);
+}
+
+int	thinking_act(t_timeval *time, t_philo *philos)
+{
+	if (check_deaths(time, philos))
+		return (0);
+	gettimeofday(time, 0);
+	printf(THINK_MSG, time->tv_usec / 1000, philos->title);
+	if (check_deaths(time, philos))
+		return (0);
+	return (1);
+}
+
+void	*philosophers_act(void *philos_actor)
+{
+	t_timeval	time;
+	t_philo		*philos;
+
+	philos = philos_actor;
+	while (1)
+	{
+		gettimeofday(&time, 0);
+		philos->hunger_timer = time.tv_usec / 1000;
+		if (!eating_act(&time, philos))
+			break ;
+		if (!sleeping_act(&time, philos))
+			break ;
+		if (!thinking_act(&time, philos))
+			break ;
+	}
+	return (0);
+}
+
+int	starting_play(t_philo *philos, int n_philos)
+{
+	int			i;
+	t_pthread	acts[N_OF_PHILOS];
+
+	i = 0;
+	while (i < n_philos)
+	{
+		pthread_create(&acts[i], 0, philosophers_act, &philos[i]);
+		i++;
+	}
+	i = 0;
+	while (i < n_philos)
+	{
+		pthread_join(acts[i], 0);
+		i++;
+	}
+	return (0);
+}
+
+int	create_philos(t_mutex *handles, t_mutex *grim_reaper, char **argv)
+{
+	char	forks[N_OF_PHILOS];
+	char	death;
+	int		full;
+	t_philo	philos[N_OF_PHILOS];
+
+	death = 0;
+	full = 0;
+	putting_forks(forks, atoi(argv[1]));
+	alligning_handles(handles, atoi(argv[1]));
+	calling_grim_reaper(grim_reaper);
+	preparing_table(forks, handles, philos, atoi(argv[1]));
+	preparing_scene(&full, philos, argv);
+	preparing_reaper(&death, grim_reaper, philos, atoi(argv[1]));
+	starting_play(philos, atoi(argv[1]));
+	return (draw_curtains(full, handles, grim_reaper, atoi(argv[1])));
+}
+
+int	main(int argc, char *argv[])
+{
+	t_mutex	handles[N_OF_PHILOS];
+	t_mutex	grim_reaper;
+
+	if (argc < 5 || argc > 6)
+		return (printf(ERR_ARGS));
+	if (atoi(argv[1]) < 1)
+		return (printf(ERR_PHILOS));
+	if (atoi(argv[1]) > N_OF_PHILOS)
+		return (printf(ERR_N_OF_PHILOS));
+	if (atoi(argv[2]) < 0)
+		return (printf(ERR_DIE));
+	if (atoi(argv[3]) < 0)
+		return (printf(ERR_EAT));
+	if (atoi(argv[4]) < 0)
+		return (printf(ERR_SLEEP));
+	if (argv[5] && atoi(argv[5]) < 0)
+		return (printf(ERR_MUST));
+	return (create_philos(handles, &grim_reaper, argv));
+}
