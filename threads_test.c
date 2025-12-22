@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/12 00:26:57 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/22 09:18:01 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/22 09:22:16 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,18 +108,18 @@ void	calling_grim_reaper(t_mutex *grim_reaper)
 
 int	draw_curtains(int full, t_mutex *handles, t_mutex *grim_reaper, int n_philos)
 {
-	// int			i;
+	int			i;
 	t_timeval	time;
 
-	(void) handles;
-	(void) grim_reaper;
-	// i = 0;
-	// while (i < n_philos)
-	// {
-	// 	pthread_mutex_destroy(&handles[i]);
-	// 	i++;
-	// }
-	// pthread_mutex_destroy(grim_reaper);
+	// (void) handles;
+	// (void) grim_reaper;
+	i = 0;
+	while (i < n_philos)
+	{
+		pthread_mutex_destroy(&handles[i]);
+		i++;
+	}
+	pthread_mutex_destroy(grim_reaper);
 	if (full == n_philos)
 	{
 		gettimeofday(&time, 0);
@@ -430,7 +430,7 @@ int	starting_play(t_philo *philos, int n_philos)
 	i = 0;
 	while (i < n_philos)
 	{
-		pthread_detach(acts[i]);
+		pthread_join(acts[i], 0);
 		i++;
 	}
 	return (0);
