@@ -6,13 +6,14 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:20:51 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 02:55:22 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/24 07:07:59 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_philosophers.h>
 
-static int	picking_act(t_time *death_clock, t_time *print_timer, t_philo *philos)
+static int	picking_act(t_time *death_clock,
+	t_time *print_timer, t_philo *philos)
 {
 	philos->took_left_fork = 0;
 	philos->took_right_fork = 0;
@@ -30,7 +31,8 @@ static int	picking_act(t_time *death_clock, t_time *print_timer, t_philo *philos
 	return (1);
 }
 
-static int	eating_act(t_time *death_clock, t_time *print_timer, t_philo *philos)
+static int	eating_act(t_time *death_clock,
+	t_time *print_timer, t_philo *philos)
 {
 	philos->famine = 0;
 	gettimeofday(death_clock, 0);
@@ -48,7 +50,8 @@ static int	eating_act(t_time *death_clock, t_time *print_timer, t_philo *philos)
 	return (1);
 }
 
-static int	sleeping_act(t_time *death_clock, t_time *print_timer, t_philo *philos)
+static int	sleeping_act(t_time *death_clock,
+	t_time *print_timer, t_philo *philos)
 {
 	gettimeofday(print_timer, 0);
 	printf(SLEEP_MSG, print_timer->tv_usec / 1000, philos->title);
@@ -70,7 +73,7 @@ void	*philosophers_act(void *philos_actor)
 {
 	t_time	death_clock;
 	t_time	print_timer;
-	t_philo		*philos;
+	t_philo	*philos;
 
 	philos = philos_actor;
 	gettimeofday(&death_clock, 0);

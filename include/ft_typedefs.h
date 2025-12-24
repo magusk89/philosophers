@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:39:46 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 02:53:37 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/24 07:09:52 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 typedef struct timeval	t_time;
 typedef pthread_t		t_pthread;
 typedef pthread_mutex_t	t_mutex;
-typedef struct 			s_philo
+typedef struct s_philo
 {
 	char				*left_fork;
 	char				*right_fork;
