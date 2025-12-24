@@ -6,7 +6,7 @@
 #    By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/12/24 02:09:35 by alebarbo          #+#    #+#              #
-#    Updated: 2025/12/24 05:53:51 by alebarbo         ###   ########.fr        #
+#    Updated: 2025/12/24 06:19:13 by alebarbo         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,7 +76,7 @@ re: fclean all
 bonus: $(NAME_BONUS)
 
 $(NAME_BONUS): $(OBJECT_BONUS)
-	@$(CCFLAGS) $(INCLUDE_BONUS) $(OBJECT_BONUS) -o $@
+	@$(CCFLAGS) $(INCLUDE_BONUS) $(OBJECT_BONUS) $(LDFLAGS) -o $@
 
 $(BUILD_PATH_BONUS)/%.o: $(SOURCE_PATH_BONUS)/%.c | $(BUILD_PATH_BONUS)
 	@$(CCFLAGS) $(INCLUDE_BONUS) -c $< -o $@
