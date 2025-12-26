@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:20:51 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/26 16:30:33 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 20:02:08 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,15 @@ static int	picking_act(t_time *death_clock,
 	philos->took_right_fork = 0;
 	while (!philos->took_left_fork || !philos->took_right_fork)
 	{
-		if (check_deaths(death_clock, print_timer, philos))
-			return (0);
 		picking_left_fork(philos);
 		print_pick_fork(print_timer, philos);
+		if (check_deaths(death_clock, print_timer, philos))
+			return (0);
 		picking_right_fork(philos);
 		print_pick_fork(print_timer, philos);
+		if (check_deaths(death_clock, print_timer, philos))
+			return (0);
 	}
-	if (check_deaths(death_clock, print_timer, philos))
-		return (0);
 	return (1);
 }
 
@@ -45,9 +45,7 @@ static int	eating_act(t_time *death_clock,
 	if (check_deaths(death_clock, print_timer, philos))
 		return (0);
 	releasing_left_fork(philos);
-	print_release_fork(print_timer, philos);
 	releasing_right_fork(philos);
-	print_release_fork(print_timer, philos);
 	gluttony(philos);
 	if (check_deaths(death_clock, print_timer, philos))
 		return (0);
@@ -69,12 +67,15 @@ static int	sleeping_act(t_time *death_clock,
 	return (1);
 }
 
-static int	thinking_act(t_time *print_timer, t_philo *philos)
+static int	thinking_act(t_time *death_clock,
+	t_time *print_timer, t_philo *philos)
 {
 	pthread_mutex_lock(philos->narrator);
 	gettimeofday(print_timer, 0);
 	printf(THINK_MSG, print_timer->tv_usec / 1000, philos->title);
 	pthread_mutex_unlock(philos->narrator);
+	if (check_deaths(death_clock, print_timer, philos))
+		return (0);
 	return (1);
 }
 
@@ -95,7 +96,7 @@ void	*philosophers_act(void *philos_actor)
 			break ;
 		if (!sleeping_act(&death_clock, &print_timer, philos))
 			break ;
-		if (!thinking_act(&print_timer, philos))
+		if (!thinking_act(&death_clock, &print_timer, philos))
 			break ;
 	}
 	return (0);
