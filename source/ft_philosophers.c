@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:19:33 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 02:54:54 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 15:58:11 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,8 @@ static int	starting_play(t_philo *philos, int n_philos)
 	return (0);
 }
 
-static int	create_philos(t_mutex *handles, t_mutex *grim_reaper, char **argv)
+static int	create_philos(t_mutex *handles, t_mutex *grim_reaper,
+	t_mutex *narrator, char **argv)
 {
 	char	forks[N_OF_PHILOS];
 	char	death;
@@ -65,7 +66,7 @@ static int	create_philos(t_mutex *handles, t_mutex *grim_reaper, char **argv)
 	full = 0;
 	forks_handles_reaper(handles, grim_reaper, forks, ft_atoi(argv[1]));
 	preparing_table(forks, handles, philos, ft_atoi(argv[1]));
-	preparing_scene(&full, philos, argv);
+	preparing_scene(&full, narrator, philos, argv);
 	preparing_reaper(&death, grim_reaper, philos, ft_atoi(argv[1]));
 	starting_play(philos, ft_atoi(argv[1]));
 	return (draw_curtains(handles, grim_reaper, ft_atoi(argv[1])));
@@ -75,6 +76,7 @@ int	main(int argc, char *argv[])
 {
 	t_mutex	handles[N_OF_PHILOS];
 	t_mutex	grim_reaper;
+	t_mutex	narrator;
 
 	if (argc < 5 || argc > 6)
 		return (printf(ERR_ARGS));
@@ -90,5 +92,5 @@ int	main(int argc, char *argv[])
 		return (printf(ERR_SLEEP));
 	if (argv[5] && ft_atoi(argv[5]) < 0)
 		return (printf(ERR_MUST_1 ERR_MUST_2));
-	return (create_philos(handles, &grim_reaper, argv));
+	return (create_philos(handles, &grim_reaper, &narrator, argv));
 }

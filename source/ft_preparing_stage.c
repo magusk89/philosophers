@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:28:58 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 02:38:22 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:10:40 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,8 @@ void	preparing_table(char *forks, t_mutex *handles,
 	}
 }
 
-void	preparing_scene(int *full, t_philo *philos, char **argv)
+void	preparing_scene(int *full, t_mutex *narrator,
+	t_philo *philos, char **argv)
 {
 	int		i;
 
@@ -71,6 +72,7 @@ void	preparing_scene(int *full, t_philo *philos, char **argv)
 		philos[i].death_clock = 0;
 		philos[i].famine = 0;
 		philos[i].full = full;
+		philos[i].narrator = narrator;
 		i++;
 	}
 }

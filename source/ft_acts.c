@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:20:51 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/26 15:33:31 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:30:33 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ static int	eating_act(t_time *death_clock,
 	t_time *print_timer, t_philo *philos)
 {
 	philos->famine = 0;
-	pthread_mutex_lock(philos->grim_reaper);
+	pthread_mutex_lock(philos->narrator);
 	gettimeofday(print_timer, 0);
 	printf(EAT_MSG, print_timer->tv_usec / 1000, philos->title);
-	pthread_mutex_unlock(philos->grim_reaper);
+	pthread_mutex_unlock(philos->narrator);
 	usleep(philos->to_eat * 1000);
 	philos->famine += philos->to_eat;
 	gettimeofday(death_clock, 0);
@@ -57,10 +57,10 @@ static int	eating_act(t_time *death_clock,
 static int	sleeping_act(t_time *death_clock,
 	t_time *print_timer, t_philo *philos)
 {
-	pthread_mutex_lock(philos->grim_reaper);
+	pthread_mutex_lock(philos->narrator);
 	gettimeofday(print_timer, 0);
 	printf(SLEEP_MSG, print_timer->tv_usec / 1000, philos->title);
-	pthread_mutex_unlock(philos->grim_reaper);
+	pthread_mutex_unlock(philos->narrator);
 	usleep(philos->to_sleep * 1000);
 	philos->famine += philos->to_sleep;
 	gettimeofday(death_clock, 0);
@@ -71,10 +71,10 @@ static int	sleeping_act(t_time *death_clock,
 
 static int	thinking_act(t_time *print_timer, t_philo *philos)
 {
-	pthread_mutex_lock(philos->grim_reaper);
+	pthread_mutex_lock(philos->narrator);
 	gettimeofday(print_timer, 0);
 	printf(THINK_MSG, print_timer->tv_usec / 1000, philos->title);
-	pthread_mutex_unlock(philos->grim_reaper);
+	pthread_mutex_unlock(philos->narrator);
 	return (1);
 }
 

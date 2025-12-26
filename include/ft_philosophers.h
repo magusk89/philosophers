@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:51:08 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 07:08:33 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 15:58:53 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	forks_handles_reaper(t_mutex *handles, t_mutex *grim_reaper,
 			char *forks, int n_philos);
 void	preparing_table(char *forks, t_mutex *handles,
 			t_philo *philos, int n_philos);
-void	preparing_scene(int *full, t_philo *philos, char **argv);
+void	preparing_scene(int *full, t_mutex *narrator,
+			t_philo *philos, char **argv);
 void	preparing_reaper(char *death, t_mutex *grim_reaper,
 			t_philo *philos, int n_philos);
 void	gluttony(t_philo *philos);

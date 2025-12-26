@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:39:46 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/24 07:09:52 by alebarbo         ###   ########.fr       */
+/*   Updated: 2025/12/26 16:10:21 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ typedef struct s_philo
 	t_mutex				*grim_reaper;
 	char				*death;
 	int					*full;
+	t_mutex				*narrator;
 }						t_philo;
 
 #endif
