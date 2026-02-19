@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by <alebarbo>.*
+*This project has been created as part of the 42 curriculum by alebarbo.*
 
 # Philosophers
 
@@ -17,12 +17,12 @@ On the bonus part, all rules are the same, except all the forks are now availabl
 
 ## Instructions
 **Installation**
-* Run **make** on the root folder of the project.
-* For the *bonus* part, run **make bonus** on the root folder of the project.
+* Run `make` on the root folder of the project.
+* For the *bonus* part, run `make bonus` on the root folder of the project.
 
 **Execution**
-* Run **philo** on the root folder of the project after installation.
-* For the *bonus* part, run **philo_bonus** on the root folder of the project after installation.
+* Run `philo` on the root folder of the project after installation.
+* For the *bonus* part, run `philo_bonus` on the root folder of the project after installation.
 
 The program accepts 5 arguments (in the following order), 4 mandatory and 1 optional:
 1. *number_of_philosophers*: the number of philosophers and forks.
@@ -32,11 +32,11 @@ The program accepts 5 arguments (in the following order), 4 mandatory and 1 opti
 5. *number_of_times_each_philosopher_must_eat* (optional): if all philosophers have eaten at least *number_of_times_each_philosopher_must_eat* times, the simulation stops. If not specified, the simulation stops when a philosopher dies.
 
 ## Resources
-[pthread_mutex_init(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html)
-[pthread_create(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_create.3.html)
-[pthread_join(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_join.3.html)
-[semaphore.h(0p) — Linux manual page](https://www.man7.org/linux/man-pages/man0/semaphore.h.0p.html)
-[Multithreading in C](https://www.geeksforgeeks.org/c/multithreading-in-c/)
+[pthread_mutex_init(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html)  
+[pthread_create(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_create.3.html)  
+[pthread_join(3) — Linux manual page](https://www.man7.org/linux/man-pages/man3/pthread_join.3.html)  
+[semaphore.h(0p) — Linux manual page](https://www.man7.org/linux/man-pages/man0/semaphore.h.0p.html)  
+[Multithreading in C](https://www.geeksforgeeks.org/c/multithreading-in-c/)  
 [How to use POSIX semaphores in C language](https://www.geeksforgeeks.org/c/use-posix-semaphores-c/)
 
 **No AI resources were used on this project**
