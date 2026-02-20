@@ -356,6 +356,7 @@ static int	starting_play(t_philo *philos, int n_philos)
 		if (i >= n_philos)
 			i = 0;
 	}
+	i = 0;
 	while (i < n_philos)
 	{
 		kill(acts[i], SIGTERM);
