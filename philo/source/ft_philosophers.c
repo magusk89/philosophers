@@ -6,13 +6,14 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:19:33 by alebarbo          #+#    #+#             */
-/*   Updated: 2026/03/19 01:03:48 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/19 01:16:56 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_philosophers.h>
 
-void	check_sleep(t_time *death_clock, t_time *print_timer, t_philo *philos, int time)
+void	check_sleep(t_time *death_clock, t_time *print_timer,
+	t_philo *philos, int time)
 {
 	while (time)
 	{
