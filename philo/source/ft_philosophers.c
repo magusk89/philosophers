@@ -6,11 +6,26 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:19:33 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/26 15:58:11 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/19 01:03:48 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_philosophers.h>
+
+void	check_sleep(t_time *death_clock, t_time *print_timer, t_philo *philos, int time)
+{
+	while (time)
+	{
+		usleep(1000);
+		time--;
+		check_clock(death_clock, philos);
+		if (philos->famine >= (long int) philos->to_die)
+		{
+			check_deaths(death_clock, print_timer, philos);
+			return ;
+		}
+	}
+}
 
 static int	draw_curtains(t_mutex *handles, t_mutex *grim_reaper, int n_philos)
 {

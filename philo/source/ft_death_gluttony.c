@@ -6,13 +6,13 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:26:22 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/26 20:02:23 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/19 00:31:11 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <ft_philosophers.h>
 
-static void	check_clock(t_time *death_clock, t_philo *philos)
+void	check_clock(t_time *death_clock, t_philo *philos)
 {
 	philos->death_clock = death_clock->tv_usec / 1000;
 	gettimeofday(death_clock, 0);

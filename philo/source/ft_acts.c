@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:20:51 by alebarbo          #+#    #+#             */
-/*   Updated: 2025/12/28 21:48:51 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/19 01:00:43 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,7 @@ static int	eating_act(t_time *death_clock,
 	gettimeofday(print_timer, 0);
 	printf(EAT_MSG, print_timer->tv_usec / 1000, philos->title);
 	pthread_mutex_unlock(philos->narrator);
-	usleep(philos->to_eat * 1000);
-	philos->famine += philos->to_eat;
+	check_sleep(death_clock, print_timer, philos, philos->to_eat);
 	gettimeofday(death_clock, 0);
 	if (check_deaths(death_clock, print_timer, philos))
 		return (0);
@@ -59,8 +58,7 @@ static int	sleeping_act(t_time *death_clock,
 	gettimeofday(print_timer, 0);
 	printf(SLEEP_MSG, print_timer->tv_usec / 1000, philos->title);
 	pthread_mutex_unlock(philos->narrator);
-	usleep(philos->to_sleep * 1000);
-	philos->famine += philos->to_sleep;
+	check_sleep(death_clock, print_timer, philos, philos->to_sleep);
 	gettimeofday(death_clock, 0);
 	if (check_deaths(death_clock, print_timer, philos))
 		return (0);
