@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:26:22 by alebarbo          #+#    #+#             */
-/*   Updated: 2026/03/19 00:31:11 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/20 22:43:35 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,28 +41,29 @@ static void	print_gluttony(t_time *print_timer, t_philo *philos)
 
 int	check_deaths(t_time *death_clock, t_time *print_timer, t_philo *philos)
 {
-	int		check_pulse;
-
 	check_clock(death_clock, philos);
-	check_pulse = 0;
 	pthread_mutex_lock(philos->grim_reaper);
-	if (!*philos->death && philos->famine >= (long int) philos->to_die)
+	if (*philos->death)
+	{
+		pthread_mutex_unlock(philos->grim_reaper);
+		return (1);
+	}
+	else if (philos->famine >= (long int) philos->to_die)
 	{
 		*philos->death = 1;
 		print_death(print_timer, philos);
-		check_pulse = 1;
+		pthread_mutex_unlock(philos->grim_reaper);
+		return (1);
 	}
-	else if (!*philos->death
-		&& (philos->must_eat && *philos->full == philos->n_philos))
+	else if (philos->must_eat && *philos->full == philos->n_philos)
 	{
 		*philos->death = 1;
 		print_gluttony(print_timer, philos);
-		check_pulse = 1;
+		pthread_mutex_unlock(philos->grim_reaper);
+		return (1);
 	}
-	else if (*philos->death)
-		check_pulse = 1;
 	pthread_mutex_unlock(philos->grim_reaper);
-	return (check_pulse);
+	return (0);
 }
 
 void	gluttony(t_philo *philos)

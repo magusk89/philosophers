@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:51:08 by alebarbo          #+#    #+#             */
-/*   Updated: 2026/03/19 01:00:21 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/20 22:46:56 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,7 @@ void	gluttony(t_philo *philos);
 void	check_clock(t_time *death_clock, t_philo *philos);
 int		check_deaths(t_time *death_clock,
 			t_time *print_timer, t_philo *philos);
-void	check_sleep(t_time *death_clock, t_time *print_timer,
-			t_philo *philos, int time);
+void	check_sleep(t_philo *philos, int time);
 void	print_pick_fork(t_time *print_timer, t_philo *philos);
 void	print_release_fork(t_time *print_timer, t_philo *philos);
 void	picking_left_fork(t_philo *philos);
