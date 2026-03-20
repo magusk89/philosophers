@@ -6,7 +6,7 @@
 /*   By: alebarbo <alebarbo@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/24 01:19:33 by alebarbo          #+#    #+#             */
-/*   Updated: 2026/03/19 01:16:56 by alebarbo         ###   ########.fr       */
+/*   Updated: 2026/03/20 14:57:18 by alebarbo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,20 @@ void	check_sleep(t_time *death_clock, t_time *print_timer,
 {
 	while (time)
 	{
-		usleep(1000);
-		time--;
-		check_clock(death_clock, philos);
+		if (time < 10)
+		{
+			usleep(time * 1000);
+			time -= time;
+			//check_clock(death_clock, philos);
+			philos->famine += time;
+		}
+		else
+		{
+			usleep(10 * 1000);
+			time -= 10;
+			//check_clock(death_clock, philos);
+			philos->famine += 10;
+		}
 		if (philos->famine >= (long int) philos->to_die)
 		{
 			check_deaths(death_clock, print_timer, philos);
