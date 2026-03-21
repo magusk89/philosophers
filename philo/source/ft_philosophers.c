@@ -12,23 +12,21 @@
 
 #include <ft_philosophers.h>
 
-void	check_sleep(t_philo *philos, int time)
+void	check_sleep(t_time *death_clock, t_philo *philos, int time)
 {
 	while (time)
 	{
 		if (time < 10)
 		{
 			usleep(time * 1000);
-			time -= time;
-			philos->famine += time;
+			time = 0;
 		}
 		else
 		{
-			usleep(10 * 1000);
+			usleep(10000);
 			time -= 10;
-			philos->famine += 10;
 		}
-		// check_clock(death_clock, philos);
+		check_clock(death_clock, philos);
 		if (philos->famine >= (long int) philos->to_die)
 			return ;
 	}

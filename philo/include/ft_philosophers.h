@@ -33,7 +33,7 @@ void	gluttony(t_philo *philos);
 void	check_clock(t_time *death_clock, t_philo *philos);
 int		check_deaths(t_time *death_clock,
 			t_time *print_timer, t_philo *philos);
-void	check_sleep(t_philo *philos, int time);
+void	check_sleep(t_time *death_clock, t_philo *philos, int time);
 void	print_pick_fork(t_time *print_timer, t_philo *philos);
 void	print_release_fork(t_time *print_timer, t_philo *philos);
 void	picking_left_fork(t_philo *philos);

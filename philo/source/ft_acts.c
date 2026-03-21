@@ -39,7 +39,7 @@ static int	eating_act(t_time *death_clock,
 	gettimeofday(print_timer, 0);
 	printf(EAT_MSG, print_timer->tv_usec / 1000, philos->title);
 	pthread_mutex_unlock(philos->narrator);
-	check_sleep(philos, philos->to_eat);
+	check_sleep(death_clock, philos, philos->to_eat);
 	gettimeofday(death_clock, 0);
 	releasing_left_fork(philos);
 	releasing_right_fork(philos);
@@ -56,7 +56,7 @@ static int	sleeping_act(t_time *death_clock,
 	gettimeofday(print_timer, 0);
 	printf(SLEEP_MSG, print_timer->tv_usec / 1000, philos->title);
 	pthread_mutex_unlock(philos->narrator);
-	check_sleep(philos, philos->to_sleep);
+	check_sleep(death_clock, philos, philos->to_sleep);
 	gettimeofday(death_clock, 0);
 	if (check_deaths(death_clock, print_timer, philos))
 		return (0);
